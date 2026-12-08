@@ -56,7 +56,7 @@ const topics = [
           <a class="button" href="#start">Start here <span set:html={down} aria-hidden="true" /></a>
         </div>
         <figure class:list={['hero-photo', { portrait }]}>
-          <img src={image} alt={portrait ? 'Clara Vale' : 'A potted rosemary plant with slender green sprigs'} width="1100" height="1375" fetchpriority="high" />
+          <img src={image} alt={portrait ? 'Clara Vale potting a plant in her garden' : 'A potted rosemary plant with slender green sprigs'} width="1100" height={portrait ? 860 : 1375} fetchpriority="high" />
           <figcaption>{portrait ? 'Clara Vale' : 'Rosemary'}</figcaption>
         </figure>
       </section>
