@@ -1,0 +1,95 @@
+---
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-600-italic.css';
+import '@fontsource-variable/dm-sans';
+import sprout from '@phosphor-icons/core/assets/regular/plant.svg?raw';
+import kit from '@phosphor-icons/core/assets/regular/first-aid-kit.svg?raw';
+import leaf from '@phosphor-icons/core/assets/regular/leaf.svg?raw';
+import basket from '@phosphor-icons/core/assets/regular/basket.svg?raw';
+import arrow from '@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw';
+import down from '@phosphor-icons/core/assets/regular/arrow-down.svg?raw';
+import '../styles/home.css';
+
+const description = 'Meet Clara Vale and explore practical starting points for emergency preparedness, natural remedies, and everyday self-sufficiency.';
+const portrait = Object.keys(import.meta.glob('/public/images/clara-vale.webp')).length > 0;
+const image = portrait ? '/images/clara-vale.webp' : '/images/rosemary.webp';
+const topics = [
+  { icon: kit, title: 'Emergency preparedness', description: 'Start with a household plan and a kit for power outages, storms, and other disruptions.', label: 'Build a basic kit', url: 'https://www.ready.gov/kit' },
+  { icon: leaf, title: 'Natural remedies', description: 'Learn what the evidence says about common herbs, including side effects and medication interactions.', label: 'Look up an herb', url: 'https://www.nccih.nih.gov/health/herbsataglance' },
+  { icon: basket, title: 'Self-sufficiency', description: 'Start a small food garden, even if all you have is a sunny spot for a few containers.', label: 'Start a container garden', url: 'https://hort.extension.wisc.edu/articles/growing-vegetables-containers/' },
+];
+---
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Useful Garden | Practical Skills with Clara Vale</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f3e9" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Useful Garden" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:alt" content={portrait ? 'Clara Vale' : 'A potted rosemary plant'} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap header-row">
+        <a class="brand" href="/" aria-label="The Useful Garden home"><span class="brand-mark" set:html={sprout} aria-hidden="true" />The Useful Garden</a>
+        <nav aria-label="Main navigation">
+          <a href="#start">Start here</a>
+          <a href="#clara">Meet Clara</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="welcome">
+        <div class="hero-copy">
+          <p class="kicker">Practical skills for everyday life</p>
+          <h1 id="welcome">Grow a little.<br /><em>Prepare a little.</em></h1>
+          <p class="intro">Practical ways to prepare for emergencies, understand herbal remedies, and grow more of what you need, with Clara Vale.</p>
+          <a class="button" href="#start">Start here <span set:html={down} aria-hidden="true" /></a>
+        </div>
+        <figure class:list={['hero-photo', { portrait }]}>
+          <img src={image} alt={portrait ? 'Clara Vale' : 'A potted rosemary plant with slender green sprigs'} width="1100" height="1375" fetchpriority="high" />
+          <figcaption>{portrait ? 'Clara Vale' : 'Rosemary'}</figcaption>
+        </figure>
+      </section>
+      <section class="starter" id="start" aria-labelledby="starter-heading">
+        <div class="wrap starter-layout">
+          <div>
+            <h2 id="starter-heading">Start with<br />{' '}one useful skill.</h2>
+            <p>Pick what would help most at home right now. These trusted resources are a good place to begin.</p>
+          </div>
+          <ul class="topic-list">
+            {topics.map((topic) => (
+              <li class="topic">
+                <span class="topic-icon" set:html={topic.icon} aria-hidden="true" />
+                <div><h3>{topic.title}</h3><p>{topic.description}</p>
+                  <a href={topic.url}>{topic.label}<span set:html={arrow} aria-hidden="true" /></a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section class="wrap about" id="clara" aria-labelledby="clara-heading">
+        <img src="/images/raised-beds.webp" alt="Young plants growing in wooden raised garden beds" width="900" height="600" loading="lazy" />
+        <div>
+          <h2 id="clara-heading">Meet Clara Vale.</h2>
+          <p>Clara is the host of The Useful Garden. This is a place to learn the practical things you may not have been taught: what to keep on hand for an outage, how to read up on an herb safely, and what to plant when you only have room for a pot.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <p class="footer-name">The Useful Garden</p>
+      <p>For general education, not medical advice.</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
